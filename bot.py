@@ -63,6 +63,11 @@ async def handle_location(message: Message) -> None:
     )
 
 
+@router.edited_message(F.location)
+async def handle_location_update(message: Message) -> None:
+    await handle_location(message)
+
+
 async def on_startup(bot: Bot) -> None:
     await bot.set_webhook(
         url=WEBHOOK_FULL_URL,
