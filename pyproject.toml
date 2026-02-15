@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "aiogram>=3.24.0",
+    "pytest>=8.4.1",
     "psycopg2-binary>=2.9.11",
     "sqlalchemy>=2.0.38",
 ]
