@@ -1,0 +1,13 @@
+FROM python:3.13-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    HELLO_HOST=0.0.0.0 \
+    HELLO_PORT=8080
+
+WORKDIR /app
+COPY hello_server.py /app/hello_server.py
+
+EXPOSE 8080
+
+CMD ["python", "hello_server.py"]

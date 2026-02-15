@@ -1,4 +1,4 @@
-.PHONY: help postgres-run postgres-stop postgres-logs postgres-url check-postgres db-init test bot-run bot-image-build bot-run-docker bot-stop-docker bot-logs-docker bot-rm-docker
+.PHONY: help postgres-run postgres-stop postgres-logs postgres-url check-postgres db-init test bot-run bot-image-build bot-run-docker bot-stop-docker bot-logs-docker bot-rm-docker hello-image-build hello-run-docker hello-stop-docker hello-logs-docker hello-rm-docker
 
 POSTGRES_CONTAINER ?= paintthehood-postgres
 POSTGRES_IMAGE ?= postgres:16
@@ -11,6 +11,10 @@ BOT_IMAGE ?= paintthehood-bot:latest
 BOT_CONTAINER ?= paintthehood-bot-app
 BOT_PORT ?= 3000
 BOT_RUN_EXTRA_ARGS ?=
+HELLO_IMAGE ?= paintthehood-hello:latest
+HELLO_CONTAINER ?= paintthehood-hello-app
+HELLO_PORT ?= 8081
+HELLO_RUN_EXTRA_ARGS ?=
 
 help: ## Show command list and quick usage
 	@echo "Usage: make <command>"
@@ -23,6 +27,7 @@ help: ## Show command list and quick usage
 	@echo "  make db-init"
 	@echo "  make bot-run"
 	@echo "  make bot-image-build && make bot-run-docker"
+	@echo "  make hello-image-build && make hello-run-docker"
 
 postgres-run: ## Start PostgreSQL container (maps configured POSTGRES_PORT to 5432)
 	echo "Creating container $(POSTGRES_CONTAINER)"; \
@@ -83,3 +88,23 @@ bot-logs-docker: ## Tail bot Docker container logs
 
 bot-rm-docker: ## Force remove bot Docker container
 	docker rm -f $(BOT_CONTAINER)
+
+hello-image-build: ## Build Docker image for simple hello web server
+	docker build -f Dockerfile.hello -t $(HELLO_IMAGE) .
+
+hello-run-docker: ## Run hello web server in Docker (maps configured HELLO_PORT to 8080)
+	docker run -d \
+		--name $(HELLO_CONTAINER) \
+		-e HELLO_PORT=8080 \
+		-p $(HELLO_PORT):8080 \
+		$(HELLO_RUN_EXTRA_ARGS) \
+		$(HELLO_IMAGE)
+
+hello-stop-docker: ## Stop hello web server Docker container
+	docker stop $(HELLO_CONTAINER)
+
+hello-logs-docker: ## Tail hello web server Docker container logs
+	docker logs -f $(HELLO_CONTAINER)
+
+hello-rm-docker: ## Force remove hello web server Docker container
+	docker rm -f $(HELLO_CONTAINER)
