@@ -63,6 +63,28 @@ uv run --env-file .env python check_postgres.py
 uv run --env-file .env python bot.py
 ```
 
+## Docker
+
+Собрать образ:
+
+```bash
+make bot-image-build
+```
+
+Запустить контейнер бота:
+
+```bash
+make bot-run-docker
+```
+
+Логи/остановка/удаление контейнера:
+
+```bash
+make bot-logs-docker
+make bot-stop-docker
+make bot-rm-docker
+```
+
 ## SQL миграции
 
 - `migrations/001_init.sql` - создание таблиц `users`, `routes`, `coordinates`, индексов и ограничений.
